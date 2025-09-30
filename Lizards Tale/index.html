@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lizard Tail/ नागमोडी वृक्ष - Complete Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent-color: #96eb9f;
+      --background-color: #96eb9f;
+      --text-color: #4a4a4a;
+      --heading-color: #0f6318;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Slider container */
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    /* Slides */
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    /* Individual slide */
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+    
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Hide radio buttons */
+    input[type="radio"] {
+      display: none;
+    }
+
+    /* Navigation manual buttons */
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .manual-btn:hover {
+      background: #fff;
+    }
+
+    /* Active button */
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    /* Slide control via radio buttons */
+    #radio1:checked ~ .slides {
+      transform: translateX(0);
+    }
+
+    #radio2:checked ~ .slides {
+      transform: translateX(-25%);
+    }
+    
+    #radio3:checked ~ .slides {
+      transform: translateX(-50%);
+    }
+    
+    #radio4:checked ~ .slides {
+      transform: translateX(-75%);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(90deg, #079016 0%,  #a6ecad 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(240, 165, 0, 0.15);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      transition: transform 0.5s ease, opacity 0.6s ease;
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      display: grid;
+      justify-content: center; /* Center horizontally */
+      align-items: center;     /* Center vertically */
+      /* height: 100vh;  Full screen height, optional */
+      /* background-color: #f9f9f9; */
+    }
+
+    .mango-info dl {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .mango-info dt {
+      width: 100%;
+      text-align: left;
+      padding-right: 0;
+      margin-top: 1rem;
+    }
+
+    .mango-info dd {
+      flex: none;
+      width: 100%;
+      margin-left: 0;
+    }
+    
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px #a6ecad;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px #a6ecad;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      main {
+        margin: 1rem;
+        padding: 0 0.5rem;
+      }
+      
+      .slider {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lizard's Tail Tree Guide | नागमोडी  वृक्ष मार्गदर्शक</h1>    
+    
+    <!-- Image Slider -->
+    <div class="slider">
+      <input type="radio" name="radio-btn" id="radio1" checked>
+      <input type="radio" name="radio-btn" id="radio2">
+      <input type="radio" name="radio-btn" id="radio3">
+      <input type="radio" name="radio-btn" id="radio4">
+
+      <div class="slides">
+        <div class="slide">
+          <img src="https://i.pinimg.com/736x/a2/da/c2/a2dac2a8629535344dcc97528d6db02f.jpg" alt="Tree Image 1">
+        </div>
+        <div class="slide">
+          <img src="https://i.pinimg.com/736x/c4/bc/ee/c4bceecafd0153c4102effa1e1dc1893.jpg" alt="Tree Image 2">
+        </div>
+        <div class="slide">
+          <img src="https://i.pinimg.com/736x/a5/3e/57/a53e5725545595a10085e716886ca0e5.jpg" alt="Tree Image 3">
+        </div>
+        <div class="slide">
+          <img src="https://i.pinimg.com/736x/5f/d6/d5/5fd6d5beb0e84d01224586c4392ce979.jpg" alt="Tree Image 4">
+        </div>
+      </div>
+
+      <!-- Manual navigation -->
+      <div class="navigation-manual">
+        <label for="radio1" class="manual-btn"></label>
+        <label for="radio2" class="manual-btn"></label>
+        <label for="radio3" class="manual-btn"></label>
+        <label for="radio4" class="manual-btn"></label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Info Section -->
+  <section class="mango-info" aria-labelledby="mango-info-title">
+    <h2 id="mango-info-title">About Tree</h2>
+    <dl>
+      <dt>Scientific Name:</dt>
+      <dd><em>Saururus cernuus</em></dd>
+
+      <dt>Maximum Height:</dt>
+      <dd>Typically grows between 1 to 4 feet (30 to 120 cm) tall.</dd>
+
+      <dt>Maximum Age:</dt>
+      <dd>As a perennial plant, it can live for multiple years, regrowing each spring.</dd>
+
+      <dt>Native Region:</dt>
+      <dd>Eastern North America, including the eastern United States and parts of Ontario, Canada.</dd>
+    </dl>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Sections trimmed for brevity, they remain unchanged -->
+    <!-- Keep your Introduction, Botanical Characteristics, Growth, Leaves, Uses, and Photo Gallery sections here -->
+  </main>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('section');
+
+    function checkSlide() {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+
+        if (sectionTop < triggerBottom) {
+          section.classList.add('slide-in-left');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkSlide);
+    window.addEventListener('load', checkSlide);
+
+    // Auto-sliding functionality for the slider
+    let currentSlide = 1;
+    const totalSlides = 4;
+    const slideInterval = 3000; // 3 seconds
+
+    function autoSlide() {
+      setInterval(() => {
+        currentSlide = (currentSlide % totalSlides) + 1;
+        document.getElementById(`radio${currentSlide}`).checked = true;
+      }, slideInterval);
+    }
+
+    // Start auto-sliding when page loads
+    window.addEventListener('load', autoSlide);
+  </script>
+</body>
+</html>
